@@ -48,6 +48,7 @@ export function makeUnit(kind, round, opts) {
     excite: 0,
     slowFactor: 1,
     slowSource: null,
+    brittle: false,
     hitSlowTimer: 0,
     hitSlowFactor: 1,
   };
@@ -117,6 +118,7 @@ export function updateUnitStatus(u, dt) {
   if (u.markedTimer > 0) u.markedTimer -= dt;
   u.slowFactor = 1;
   u.excite = 0;
+  u.brittle = false;
   if (u.hitSlowTimer > 0) {
     u.hitSlowTimer -= dt;
     u.slowFactor = Math.min(u.slowFactor, u.hitSlowFactor);
@@ -132,13 +134,14 @@ export function applyCatalyst(u, linger, excite) {
 
 export function applyModerator(u, factor, source) {
   if (u.boss) return;
-  if (isHeavy(u) && factor < u.slowFactor) {
-    // heavy resists: apply less slowdown than normal
-    const heavyFactor = Math.min(u.slowFactor, Math.max(0.78, factor));
+  if (isHeavy(u)) {
+    const heavyLimit = (source && source.slowHeavy) || 0.78;
+    const heavyFactor = Math.min(u.slowFactor, Math.max(heavyLimit, factor));
     if (heavyFactor < u.slowFactor) { u.slowFactor = heavyFactor; u.slowSource = source; }
     return;
   }
   if (factor < u.slowFactor) { u.slowFactor = factor; u.slowSource = source; }
+  if (source && source.brittleAura) u.brittle = true;
 }
 
 export function damageUnit(u, amount, dmgType, sourceTower, callbacks) {
@@ -147,6 +150,7 @@ export function damageUnit(u, amount, dmgType, sourceTower, callbacks) {
   if (isHeavy(u) && dmgType !== 'kinetic' && dmgType !== 'nuclear' && !disruptorBeam) return { neutralized: false, fragments: [], events: [] };
 
   let dmg = amount;
+  if (u.brittle) dmg += 1;
   if (sourceTower) {
     if (sourceTower.excites && u.excite) dmg += u.excite;
     if (u.markedTimer > 0) dmg += 1;

@@ -24,6 +24,7 @@ export class Tower {
     this.placedOnBuildPhase = true;
     this.totalSpent = def.cost;
     this.support = def.support;
+    this.brittleAura = false;
 
     // Branch-driven fields
     this.bondMultiplier = 1;
@@ -63,7 +64,7 @@ export class Tower {
     }
     if (this.type === 'moderator') {
       if (this.branch === 'cryostat') { this.slowFactor = 0.40; this.slowHeavy = 0.60; }
-      else if (this.branch === 'containment') { this.slowFactor = 0.48; this.slowHeavy = 0.78; }
+      else if (this.branch === 'containment') { this.slowFactor = 0.48; this.slowHeavy = 0.78; this.brittleAura = true; }
       else { this.slowFactor = 0.55; this.slowHeavy = 0.78; }
     }
     if (this.type === 'ionizer' && this.branch === 'array') this.seeInert = true;
