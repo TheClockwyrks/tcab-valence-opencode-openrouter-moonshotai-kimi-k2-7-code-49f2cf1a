@@ -1,0 +1,69 @@
+{
+  "dimensions": 2,
+  "field": {
+    "width": 100,
+    "height": 100
+  },
+  "durationMs": 600,
+  "fps": 30,
+  "loop": false,
+  "emitters": [
+    {
+      "name": "burst",
+      "shape": "point",
+      "position": [
+        50.0,
+        50.0,
+        0.0
+      ],
+      "extent": {
+        "radius": 1.0,
+        "size": [
+          1.0,
+          1.0,
+          0.0
+        ]
+      },
+      "emission": {
+        "mode": "burst",
+        "count": 10,
+        "atMs": 0.0
+      },
+      "lifetimeMs": 220.0,
+      "lifetimeSpread": 120.0,
+      "speed": 70.0,
+      "speedSpread": 40.0,
+      "direction": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "coneAngle": 180.0,
+      "forces": {},
+      "particle": {
+        "sizeCurve": {
+          "interp": "linear",
+          "from": 2.0,
+          "to": 0.0
+        },
+        "opacityCurve": {
+          "interp": "linear",
+          "from": 1.0,
+          "to": 0.0
+        },
+        "colorGradient": [
+          {
+            "color": "#ff5470",
+            "at": 0.0
+          },
+          {
+            "color": "#ff9eb0",
+            "at": 1.0
+          }
+        ]
+      }
+    }
+  ],
+  "forces": {},
+  "subEmitters": []
+}
